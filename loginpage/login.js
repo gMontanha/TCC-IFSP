@@ -15,7 +15,7 @@ registerLink.addEventListener('click', ()=> {
 
 loginLink.addEventListener('click', ()=> {
   box.classList.remove('active');
-})
+});
 //----------------------------------------
 
 //Toggle do carregamento
@@ -67,7 +67,6 @@ loginButton.addEventListener('click', async () => {
   }
 });
 
-
 //Cadastro
 registerButton.addEventListener('click', async ()=> {
   var nameValue = document.getElementById("registerName").value;
@@ -83,7 +82,7 @@ registerButton.addEventListener('click', async ()=> {
   }
 
   if (!passValue.match (regex)) {
-    alert("Senha inválida! Sua senha deve ter:\n- 8 caracteres\n- Pelo menos uma letra minúscula\n- Pelo menos uma letra maiúscula\n- Um número\n- Um caractere especial (*-.;)");
+    alert("Senha inválida! Sua senha deve ter:\n- 8 caracteres\n- Pelo menos uma letra maiúscula\n- Pelo menos uma letra minúscula\n- Um número\n- Um caractere especial (*-.;)");
     return;
   }
 
@@ -108,6 +107,9 @@ registerButton.addEventListener('click', async ()=> {
     if (data.message === 'Email sent') {
       console.log('Confirmation email sent');
       alert("Um email foi enviado para você. Por favor confirme seu cadastro nele.");
+    } else if (data.message == 'Account already exists') {
+      console.log('Account already exists');
+      alert("Uma conta já existe com este email. Por favor tente com outro email.");
     } else {
       console.log('Error sending email:', data.error);
       alert("Acontenceu um erro ao enviar o email. Por favor tente mais tarde.");
@@ -119,3 +121,4 @@ registerButton.addEventListener('click', async ()=> {
     hideSpinner(); // Hide spinner after request completes
   }
 });
+

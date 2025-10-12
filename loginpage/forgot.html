@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="./login.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendagora - Login</title>
+    <script type="module" src="./forgot.js"></script>
+</head>
+<body>
+    <header> 
+        <h2 class="logo">AGENDAGORA</h2>
+        <nav class="navigation">
+            <a href="/ArtigoTCC">Artigo</a>
+        </nav>
+    </header>
+
+    <div id="loadingOverlay" class="overlay" style="display: none;">
+        <div id="loadingSpinner" class="spinner"></div>
+    </div>
+
+    <div class="tableBox">
+        <div class="login"> 
+            <div class="content"> 
+                <h2>Resgatar Senha</h2> 
+                <div class="form"> 
+                    <div class="inputBox"> 
+                        <br>
+                        <br>
+                        <div><span>Email</span></div> 
+                        <input type="text" required class="txtInput" id="emailInput">
+                    </div> 
+                    <div class="inputBox"> 
+                        <input type="submit" class="btnLogin" id="btnLogin" value="Resgatar"> 
+                    </div> 
+                </div> 
+            </div> 
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<%- include('../partials/head') %>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.w3-main {
+  margin: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #007bff;
+  margin-bottom: 20px;
+}
+
+form {
+  margin-bottom: 20px;
+}
+
+form div {
+  margin-bottom: 15px;
+}
+
+form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+form input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+form button {
+  display: block;
+  width: 100%;
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+form button:hover {
+  background-color: #218838;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.appointmentDiv {
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.appointmentDiv:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+li {
+  padding: 10px;
+  background-color: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 70vw;
+}
+
+li strong {
+  font-size: 16px;
+  color: #333;
+}
+
+form {
+  margin: 0;
+  padding: 10px;
+  display: inline;
+}
+
+form button {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+form button:hover {
+  background-color: #c82333;
+}
+</style>
+<body class="w3-light-grey w3-content" style="max-width:1600px">
+
+<!-- Sidebar/menu -->
+<%- include('../partials/sidebar') %>
+
+<!-- !PAGE CONTENT! -->
+<div class="w3-main w3-container" style="margin-left:300px">
+    <!-- Header -->
+    <%- include('../partials/header') %>
+  <h1>Seus Compromissos</h1>
+  <ul>
+    <% if (appointments.length === 0) { %>
+      <li>Nenhum compromisso encontrado.</li>
+    <% } else { %>
+      <% appointments.forEach(appointment => { %>
+        <div class="appointmentDiv">
+          <li>
+            <p><strong>Cliente:</strong> <%= appointment.clientName %></p>
+            <p><strong>Contato:</strong> <%= appointment.phoneNumber %></p>
+            <p><strong>Serviço:</strong> <%= appointment.service %> (<%= appointment.serviceDuration %> minutos)</p>
+            <p><strong>Data:</strong> Dia <%= appointment.date %> às <%= appointment.timeHour %></p>
+          </li>
+          <form action="/user/appointments/delete" method="POST">
+            <input type="hidden" name="appointmentId" value="<%= appointment.appointmentId %>">
+            <button type="submit">Deletar</button>
+          </form>
+        </div>
+      <% }) %>
+    <% } %>
+  </ul>
+</body>
+</html>

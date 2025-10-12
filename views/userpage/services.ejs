@@ -1,6 +1,98 @@
 <!DOCTYPE html>
 <html>
 <%- include('../partials/head') %>
+<style>
+
+form {
+  margin-bottom: 20px;
+}
+
+form div {
+  margin-bottom: 15px;
+}
+
+form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+form input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+form button {
+  display: block;
+  width: 100%;
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+form button:hover {
+  background-color: #218838;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+li:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+li strong {
+  font-size: 16px;
+  color: #333;
+}
+
+li form {
+  margin: 0;
+  display: inline;
+}
+
+li form button {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+li form button:hover {
+  background-color: #c82333;
+}
+
+.no-services {
+  text-align: center;
+  color: #6c757d;
+  font-size: 14px;
+}
+</style>
 <body class="w3-light-grey w3-content" style="max-width:1600px">
 
 <!-- Sidebar/menu -->
@@ -22,6 +114,10 @@
           <label for="duration">Duração (minutos):</label>
           <input type="number" name="userServices[0][duration]" id="duration" required>
         </div>
+        <div>
+          <label for="duration">Preço (reais):</label>
+          <input type="text" name="userServices[0][price]" id="duration" required>
+        </div>
         <button type="submit">Salvar Serviço</button>
       </form>
 
@@ -31,7 +127,7 @@
         <% } else { %>
           <% userServices.forEach(service => { %>
             <li>
-              <strong><%= service.name %></strong> - <%= service.duration %> minutos
+              <strong><%= service.name %></strong> - R$<%= service.price %>.00, <%= service.duration %> minutos
               <form action="/user/services/delete" method="POST" style="display:inline;">
                 <input type="hidden" name="serviceName" value="<%= service.name %>">
                 <button type="submit">Remover</button>

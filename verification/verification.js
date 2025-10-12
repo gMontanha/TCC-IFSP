@@ -2,7 +2,7 @@ const urlParams = new URLSearchParams(window.location.search);
 const token = urlParams.get('token');
 
 if (!token) {
-  document.getElementById('message').textContent = 'Link de verificação inválido.';
+  document.getElementById('message').textContent = 'Link de verificação inválido';
 } else {
     //Chama API
   fetch('https://2gm2dsgsm0.execute-api.sa-east-1.amazonaws.com/verifyAgendagoraEmail', {
@@ -24,6 +24,6 @@ if (!token) {
     })
     .catch((error) => {
       console.error('Error:', error);
-      document.getElementById('message').textContent = 'Falha na verificação. Tente novamente mais tarde';
+      document.getElementById('message').textContent = 'Falha na verificação';
     });
 }

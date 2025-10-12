@@ -27,6 +27,10 @@ app.get("/", (req, res) => {
     res.sendFile(__dirname + "/loginpage/login.html");
 });
 
+app.get("/forgot", (req, res) => {
+    res.sendFile(__dirname + "/loginpage/forgot.html");
+});
+
 app.get("/ArtigoTCC", (req, res) => {
     res.sendFile(__dirname + "/word/GustavoMon-TCC.docx");
 });

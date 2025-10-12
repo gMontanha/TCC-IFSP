@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        option {
+            padding: 10px;
+        }
+
+        select:hover {
+            border-color: #007bff;
+            background-color: #f0f8ff;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+        #chat-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .message {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .bot {
+            background-color: #e0e7ff;
+            text-align: left;
+        }
+        .user {
+            background-color: #c1f0c7;
+            text-align: right;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            font-size: 16px;
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+        }
+        #input-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        #send-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="chat-container">
+        <div id="messages">
+            <!-- Mensagens aparecem aqui -->
+        </div>
+        <div id="input-container">
+            <input type="text" id="user-input" placeholder="Digite sua mensagem..." />
+            <button id="send-button">Enviar</button>
+        </div>
+    </div>
+    <script>
+        const messagesContainer = document.getElementById('messages');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+
+        const businessEmail = "<%= email %>";
+        const businessName = "<%= businessName %>";
+        const businessAddress = "<%= businessAddress %>";
+        const services = JSON.parse('<%- services %>');
+        const workSchedule = JSON.parse('<%- workSchedule %>');
+
+        let step = 0;
+        let clientName = '';
+        let clientPhone = '';
+        let clientConfirmation = '';
+        let duration = '';
+        let selectedService = '';
+        let selectedDay = '';
+        let selectedTime = '';
+        let twoWeeks = [];
+        let takenHours = [];
+        let today = new Date();
+
+        const addMessage = (text, sender) => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = text;
+            messagesContainer.appendChild(messageDiv);
+        };
+
+        const handleBotResponse = () => {
+            switch (step) {
+                case 0:
+                    addMessage(`Bem-vindo ao ${businessName}, localizado em ${businessAddress}.`, 'bot');
+                    addMessage(`Qual é o seu nome?`, 'bot');
+                    step++;
+                    break;
+                case 1:
+                    addMessage(`Olá, ${clientName}! Qual é o seu número de celular?`, 'bot');
+                    step++;
+                    break;
+                case 2:
+                    addMessage('Qual serviço você gostaria de agendar? Escolha abaixo:', 'bot');
+
+                    // Criação do elemento <select>
+                    const serviceSelect = document.createElement('select');
+                    serviceSelect.id = 'service-select';
+                    const serviceBegin = document.createElement('option');
+                    serviceBegin.textContent = 'Selecione um serviço';
+                    serviceBegin.disabled = true;
+                    serviceBegin.selected = true;
+                    serviceSelect.appendChild(serviceBegin);
+
+                    // Adiciona opções de serviços disponíveis
+                    services.forEach(service => {
+                        const option = document.createElement('option');
+                        option.value = service.name;
+                        option.textContent = `${service.name} - R$${service.price}`;
+                        serviceSelect.appendChild(option);
+                    });
+
+                    // Adiciona o <select> ao chat
+                    messagesContainer.appendChild(serviceSelect);
+
+                    // Oculta o campo de entrada
+                    userInput.style.display = 'none';
+                    sendButton.style.display = 'none';
+
+                    // Lida com a escolha no <select>
+                    serviceSelect.addEventListener('change', () => {
+                        selectedService = serviceSelect.value; // Captura o serviço selecionado
+                        addMessage(`${selectedService}.`, 'user');
+                        
+                        // Remove o <select> e restaura o input
+                        serviceSelect.remove();
+                        step++;
+                        handleBotResponse();
+                    });
+                    break;
+                case 3:
+                    addMessage(`Qual dia você gostaria de agendar?`, 'bot');
+                    // Criação do elemento <select>
+                    const dateSelect = document.createElement('select');
+                    dateSelect.id = 'date-select';
+                    const dateBegin = document.createElement('option');
+                    dateBegin.textContent = 'Selecione um dia';
+                    dateBegin.disabled = true;
+                    dateBegin.selected = true;
+                    dateSelect.appendChild(dateBegin);
+                    
+                    for (let i = 1; i <= 15; i++) {
+                        var futureDate = new Date(new Date().getTime() + i * 24 * 60 * 60 * 1000);
+                        var futureDay = futureDate.getDate();
+                        var laggingDate = new Date(new Date().getTime() + (i-1) * 24 * 60 * 60 * 1000);
+                        var weekDay = laggingDate.getDay();
+                        if (workSchedule[weekDay]['start'] != workSchedule[weekDay]['end']) {
+                            twoWeeks.push({weekday: weekDay, number: futureDay})
+                        }
+                    }
+                        
+                    // Adiciona opções de dias disponíveis
+                    const weekWord = ["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"];
+                    twoWeeks.forEach(date => {
+                        const option = document.createElement('option');
+                        option.value = date['number'];
+                        option.textContent = `Dia ${date['number']} || ${weekWord[date['weekday']]} `;
+                        dateBegin.disabled = true;
+                        dateBegin.selected = true;
+                        dateSelect.appendChild(option);
+                    });
+
+                    // Adiciona o <select> ao chat
+                    messagesContainer.appendChild(dateSelect);
+
+                    // Lida com a escolha no <select>
+                    dateSelect.addEventListener('change', () => {
+                        selectedDate = dateSelect.value; // Captura o serviço selecionado
+                        addMessage(`Dia ${selectedDate}.`, 'user');
+                        
+                        // Remove o <select> e restaura o input
+                        dateSelect.remove();
+                        step++;
+                        handleBotResponse();
+                    });
+                    break;
+                case 4:
+                    // Perguntar o horário disponível para o serviço selecionado
+                    addMessage(`Selecione um horário disponível para o dia ${selectedDate}:`, 'bot');
+
+                    // Obter o dia da semana correspondente ao selectedDate
+                    const selectedWeekday = twoWeeks.find(d => d.number == selectedDate).weekday;
+                    const daySchedule = workSchedule[selectedWeekday]; // Dados do horário para o dia da semana
+
+                    //Checa agendamentos já cadastrados
+                    fetch(`/user/chatbot/${businessEmail}/appointment/${selectedDate}`)
+                    .then(response => {
+                        if (!response.ok) {
+                        throw new Error("Erro ao buscar compromissos");
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log("Appointments:", data);
+                        // Preenche o array takenHours com os horários já ocupados
+                        data.forEach(appointment => {
+                        const startService = new Date(`2025-01-01T${appointment.timeHour}:00`);
+                        const endService = new Date(startService.getTime() + appointment.serviceDuration * 60 * 1000);
+                        takenHours.push({ start: startService, end: endService });
+                        });
+
+                        // Gerar horários disponíveis
+                        const startTime = daySchedule.start;
+                        const endTime = daySchedule.end;
+                        duration = services.find(service => service.name === selectedService).duration; // Duração do serviço em minutos
+                        const availableTimes = [];
+
+                        let currentTime = new Date(`2025-01-01T${startTime}:00`);
+                        const endDate = new Date(`2025-01-01T${endTime}:00`);
+
+                        // Função para verificar se um horário colide com os horários já marcados
+                        function isTimeAvailable(start, duration) {
+                            const end = new Date(start.getTime() + duration * 60 * 1000);
+                            return !takenHours.some(appointment =>
+                                (start < appointment.end && end > appointment.start) // Verifica sobreposição
+                            );
+                        }
+
+                        while (currentTime < endDate) {
+                            if (isTimeAvailable(currentTime, duration)) {
+                                availableTimes.push(
+                                currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                                );
+                            }
+                            currentTime.setMinutes(currentTime.getMinutes() + parseInt(duration)); // Incrementa pela duração do serviço
+                        }
+
+                        // Criar o dropdown com os horários disponíveis
+                        const timeSelect = document.createElement('select');
+                        timeSelect.id = 'time-select';
+
+                        const timeBegin = document.createElement('option');
+                        timeBegin.textContent = 'Selecione um horário';
+                        timeBegin.disabled = true;
+                        timeBegin.selected = true;
+                        timeSelect.appendChild(timeBegin);
+
+                        availableTimes.forEach(time => {
+                            const option = document.createElement('option');
+                            option.value = time;
+                            option.textContent = time;
+                            timeSelect.appendChild(option);
+                        });
+
+                        // Adiciona o <select> ao chat
+                        messagesContainer.appendChild(timeSelect);
+
+                        // Lida com a escolha no <select>
+                        timeSelect.addEventListener('change', () => {
+                            selectedTime = timeSelect.value; // Captura o horário selecionado
+                            addMessage(`Horário selecionado: ${selectedTime}.`, 'user');
+
+                            // Remove o <select> e avança
+                            timeSelect.remove();
+                            step++;
+                            handleBotResponse();
+                            
+                        });
+                    })
+                    .catch(error => {
+                    console.error("Erro:", error);
+                    });
+                    break;
+                case 5:
+                    // Confirmação do agendamento
+                    addMessage(
+                        `Você gostaria de confirmar o agendamento para ${selectedService} no dia ${selectedDate} às ${selectedTime}? (Digite "sim" ou "não")`,
+                        'bot'
+                    );
+                    userInput.style.display = 'block';
+                    sendButton.style.display = 'block';
+                    step++
+                    break;
+                case 6:
+                    if (clientConfirmation == 'sim') {
+                        // Salvar no DynamoDB (implementação fictícia para fins de exemplo)
+                        const appointmentData = ({
+                                service: selectedService,
+                                date: selectedDate,
+                                timeHour: selectedTime,
+                                clientName: clientName,
+                                phoneNumber: clientPhone,
+                                serviceDuration: duration
+                            })
+                        console.log('Agendamento confirmado:', appointmentData);
+                        saveAppointment(appointmentData);
+                        } else {
+                            addMessage('Agendamento cancelado. Se precisar de algo mais, avise!', 'bot');
+                        }
+
+                        userInput.value = '';
+                        userInput.style.display = 'none';
+                        sendButton.style.display = 'none';
+                    break;
+            }
+        };
+        
+        sendButton.addEventListener('click', () => {
+            const userMessage = userInput.value.trim(); // Captura o valor do input do usuário
+            if (userMessage) {
+                addMessage(userMessage, 'user'); // Exibe a mensagem do usuário no chat
+                userInput.value = ''; // Limpa o campo de entrada do usuário
+
+                // Atualiza as variáveis do chatbot com base no passo atual
+                switch (step) {
+                    case 1:
+                        clientName = userMessage; // Captura o nome do cliente
+                        break;
+                    case 2:
+                        clientPhone = userMessage; // Captura o telefone do cliente
+                        break;
+                    case 6:
+                        clientConfirmation = userMessage.toLowerCase(); //Captura a confirmação do cliente
+                        break;
+                    default:
+                        break;
+                }
+
+                // Avança para o próximo passo do fluxo
+                setTimeout(handleBotResponse, 500);
+            }   
+        });
+
+        userInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                sendButton.click();
+            }
+        });
+
+        async function saveAppointment(data) {
+            console.log(JSON.stringify(data));
+            try {
+                const response = await fetch(`/user/chatbot/${businessEmail}/appointment`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log(result.message); // Log de sucesso
+                    addMessage('Seu agendamento foi confirmado! Obrigado!', 'bot');
+                }
+            } catch (err) {
+                console.error('Erro ao enviar agendamento:', err);
+                addMessage('Houve um erro ao salvar o agendamento. Tente novamente.', 'bot');
+            }
+        }
+
+        handleBotResponse(); // Inicializa a conversa
+    </script>
+</body>
+</html>

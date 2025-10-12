@@ -58,6 +58,7 @@ body {
     justify-content: center;
     overflow: hidden;
     transition: height 0.5s ease;
+    padding-top: 5px;
 }
 
 .tableBox .login {
@@ -88,7 +89,7 @@ body {
 
 .remember-forgot {
     padding: 10px;
-    padding-bottom: 15px;
+    padding-bottom: 30px;
     font-size: 14px;
     justify-content: space-between;
 }
@@ -138,6 +139,7 @@ body {
 .registerWay {
     width: 100%;
     font-size: 16px;
+    padding-bottom: 15px;
 }
 
 .registerWay a{

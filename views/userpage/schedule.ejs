@@ -1,15 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <%- include('../partials/head') %>
+<style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+table th {
+    background-color: #007bff;
+    color: #fff;
+    font-weight: bold;
+}
+
+table td input {
+    width: 90%;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form button {
+    display: block;
+    width: 100%;
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+.warning {
+    font-size: 14px;
+    text-align: center;
+    color: #dc3545;
+    margin-top: 10px;
+}
+</style>
 <body class="w3-light-grey w3-content" style="max-width:1600px">
     
     <%- include('../partials/sidebar') %>
       
-      <!-- !PAGE CONTENT! -->
-      <div class="w3-main w3-container" style="margin-left:300px">
+    <!-- !PAGE CONTENT! -->
+    <div class="w3-main w3-container" style="margin-left:300px">
 
         <%- include('../partials/header') %>
 
+        <h2>Agenda Semanal</h2>
         <% if (!workSchedule || workSchedule.length === 0) { %>
             <!-- Se não houver schedule -->
             <p>Você ainda não configurou sua agenda. Crie uma agora:</p>
@@ -68,9 +120,10 @@
                         <% }); %>
                     </tbody>
                 </table>
-                <button type="submit" style="width:233px">Atualizar Agenda</button>
+                <button type="submit">Atualizar Agenda</button>
             </form>
         <% } %>
+        <p>Para dias que não há trabalho, coloque 00:00 no seu Início e em seu Término.</p>
     </div>
 </body>
 </html>
