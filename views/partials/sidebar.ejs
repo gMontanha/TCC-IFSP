@@ -1,19 +1,19 @@
-<nav class="w3-sidebar w3-collapse w3-white" style="z-index:3;width:300px;" id="mySidebar"><br>
-    <div class="w3-container">
-      <a href="#" onclick="w3_close()" class="w3-hide-large w3-right w3-jumbo w3-padding w3-hover-grey" title="close menu">
-        <i class="fa fa-remove"></i>
-      </a>
-      <h2>AGENDAGORA</h2>
-      <div class="w3-section w3-bottombar"></div>
-      <h4><b><%= user.name || 'User name' %></b></h4>
-    </div>
-    <div class="w3-bar-block">
-      <a href="/user/location" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-home fa-fw w3-margin-right"></i>Local</a>
-      <a href="/user/schedule" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-calendar fa-fw w3-margin-right"></i>Semanal</a> 
-      <a href="/user/services" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-briefcase fa-fw w3-margin-right"></i>Serviços</a> 
-      <a href="/user/appointments" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-address-book fa-fw w3-margin-right"></i>Agendamentos</a> 
-      <a href="/user/chatbot-info" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-comments fa-fw w3-margin-right"></i>Chatbot</a> 
-    </div>
+<nav class="w3-sidebar w3-collapse w3-white" style="z-index:3;width:300px; border-right: 3px solid #2196F3;" id="mySidebar"><br>
+  <div class="w3-container">
+    <a href="#" onclick="w3_close()" class="w3-hide-large w3-right w3-jumbo w3-padding w3-hover-grey" title="close menu">
+    <i class="fa fa-remove"></i>
+    </a>
+    <h2>AGENDAGORA</h2>
+    <div class="w3-section w3-bottombar"></div>
+    <h4><b><%= user.name || 'User name' %></b></h4>
+  </div>
+  <div class="w3-bar-block">
+    <a href="/user/location" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-home fa-fw w3-margin-right"></i>Local</a>
+    <a href="/user/schedule" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-calendar fa-fw w3-margin-right"></i>Semanal</a> 
+    <a href="/user/services" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-briefcase fa-fw w3-margin-right"></i>Serviços</a> 
+    <a href="/user/appointments" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-address-book fa-fw w3-margin-right"></i>Agendamentos</a> 
+    <a href="/user/chatbot-info" onclick="w3_close()" class="w3-bar-item w3-button w3-padding"><i class="fa fa-comments fa-fw w3-margin-right"></i>Chatbot</a> 
+  </div>
 </nav>
 
 <!-- Overlay effect when opening sidebar on small screens -->

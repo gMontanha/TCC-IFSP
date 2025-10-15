@@ -389,10 +389,10 @@ router.get("/chatbot/:id/appointment/:date", async (req, res) => {
 router.post('/chatbot/:id/appointment', async (req, res) => {
     try {
         const email = req.params.id; // Email do local (partition key)
-        const { clientName, phoneNumber, service, date, timeHour, serviceDuration } = req.body;
+        const { clientName, emailAddress, service, date, timeHour, serviceDuration, expiration } = req.body;
 
         // Verificar campos obrigatórios
-        if (!clientName || !phoneNumber || !service || !date || !timeHour || !serviceDuration) {
+        if (!clientName || !emailAddress || !service || !date || !timeHour || !serviceDuration || !expiration) {
             return res.status(400).json({ error: 'Todos os campos são obrigatórios.' });
         }
 
@@ -406,11 +406,12 @@ router.post('/chatbot/:id/appointment', async (req, res) => {
                 email, // Partition key
                 appointmentId, // Sort key
                 clientName,
-                phoneNumber,
+                emailAddress,
                 service,
                 date,
                 timeHour,
                 serviceDuration,
+                expiration,
                 createdAt: new Date().toISOString() // Adiciona timestamp
             }
         };

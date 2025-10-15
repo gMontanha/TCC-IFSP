@@ -96,7 +96,7 @@
 
         let step = 0;
         let clientName = '';
-        let clientPhone = '';
+        let clientEmail = '';
         let clientConfirmation = '';
         let duration = '';
         let selectedService = '';
@@ -121,7 +121,7 @@
                     step++;
                     break;
                 case 1:
-                    addMessage(`Olá, ${clientName}! Qual é o seu número de celular?`, 'bot');
+                    addMessage(`Olá, ${clientName}! Qual é o seu endereço de email?`, 'bot');
                     step++;
                     break;
                 case 2:
@@ -307,14 +307,30 @@
                     break;
                 case 6:
                     if (clientConfirmation == 'sim') {
+                        // Calculate expiration date (2 hours after appointment)
+                        const currentYear = new Date().getFullYear();
+                        const currentMonth = new Date().getMonth();
+                        
+                        // Create appointment date using the selected day and time
+                        const appointmentDate = new Date(currentYear, currentMonth, selectedDate);
+                        const [hours, minutes] = selectedTime.split(':');
+                        appointmentDate.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+                        
+                        // Add 2 hours to get expiration date
+                        const expirationDate = new Date(appointmentDate.getTime() + 2 * 60 * 60 * 1000);
+                        
+                        // Convert to Unix epoch timestamp in seconds
+                        const expirationTimestamp = Math.floor(expirationDate.getTime() / 1000);
+                        
                         // Salvar no DynamoDB (implementação fictícia para fins de exemplo)
                         const appointmentData = ({
                                 service: selectedService,
                                 date: selectedDate,
                                 timeHour: selectedTime,
                                 clientName: clientName,
-                                phoneNumber: clientPhone,
-                                serviceDuration: duration
+                                emailAddress: clientEmail,
+                                serviceDuration: duration,
+                                expiration: expirationTimestamp
                             })
                         console.log('Agendamento confirmado:', appointmentData);
                         saveAppointment(appointmentData);
@@ -341,7 +357,7 @@
                         clientName = userMessage; // Captura o nome do cliente
                         break;
                     case 2:
-                        clientPhone = userMessage; // Captura o telefone do cliente
+                        emailAddress = userMessage; // Captura o email do cliente
                         break;
                     case 6:
                         clientConfirmation = userMessage.toLowerCase(); //Captura a confirmação do cliente
@@ -351,7 +367,7 @@
                 }
 
                 // Avança para o próximo passo do fluxo
-                setTimeout(handleBotResponse, 500);
+                setTimeout(handleBotResponse, 200);
             }   
         });
 

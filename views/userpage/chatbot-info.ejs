@@ -140,11 +140,11 @@ h1, h2 {
   <%- include('../partials/sidebar') %>
   
   <!-- !PAGE CONTENT! -->
-  <div class="w3-container" style="margin-left:300px">
+  <div class="w3-container w3-main" style="margin-left:300px">
     <!-- Header -->
     <%- include('../partials/header') %>
     
-    <h1>Chatbot do Agendamento</h1>
+    <h2>Chatbot do Agendamento</h2>
     
     <% if (!hasRequiredData) { %>
         <!-- Warning Section -->
@@ -222,7 +222,7 @@ h1, h2 {
         </div>
 
         <!-- Instructions Section -->
-        <div class="info-section">
+        <div class="info-section" style="margin-bottom: 20px;">
             <div class="instructions">
                 <h3>Como usar o chatbot:</h3>
                 <ul>
