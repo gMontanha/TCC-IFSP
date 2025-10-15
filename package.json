@@ -4,10 +4,11 @@
     "cookie-parser": "^1.4.7",
     "dotenv": "^16.4.7",
     "ejs": "^3.1.10",
-    "express": "^4.21.1",
+    "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "mocha": "^10.7.3",
     "nodemailer": "^6.9.15",
+    "qrcode": "^1.5.4",
     "uuid": "^11.0.5"
   },
   "name": "tcc",

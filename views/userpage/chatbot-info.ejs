@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<%- include('../partials/head') %>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.w3-main {
+  margin: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+  text-align: center;
+  color: #007bff;
+  margin-bottom: 20px;
+}
+
+.chatbot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.info-section {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.link-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.chatbot-link {
+  font-size: 18px;
+  color: #007bff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 2px solid #007bff;
+  border-radius: 5px;
+  background-color: transparent;
+  transition: all 0.3s ease;
+  word-break: break-all;
+}
+
+.chatbot-link:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.open-chatbot-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.open-chatbot-btn:hover {
+  background-color: #218838;
+}
+
+.qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+#qr-code {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: white;
+}
+
+.instructions {
+  max-width: 600px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.instructions h3 {
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.instructions ul {
+  padding-left: 20px;
+}
+
+.instructions li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .chatbot-container {
+    padding: 10px;
+  }
+  
+  .info-section {
+    padding: 15px;
+  }
+  
+  .chatbot-link {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
+</style>
+
+<!-- QR Code is now generated server-side -->
+
+<body class="w3-light-grey w3-content" style="max-width:1600px">
+
+<!-- Sidebar/menu -->
+<%- include('../partials/sidebar') %>
+
+<!-- !PAGE CONTENT! -->
+<div class="w3-main w3-container" style="margin-left:300px">
+    <!-- Header -->
+    <%- include('../partials/header') %>
+    
+    <h1>Chatbot do Agendamento</h1>
+    
+    <% if (!hasRequiredData) { %>
+        <!-- Warning Section -->
+        <div class="info-section" style="border-color: #dc3545; background-color: #f8d7da;">
+            <h2 style="color: #721c24;">⚠️ Configuração Incompleta</h2>
+            <p style="color: #721c24; margin-bottom: 20px;">Para utilizar o chatbot, você precisa completar as seguintes configurações:</p>
+            
+            <div style="text-align: left; max-width: 400px; margin: 0 auto;">
+                <% if (missingData.location) { %>
+                    <p style="color: #721c24;">❌ <a href="/user/location" style="color: #721c24; text-decoration: underline;">Informações do Local</a></p>
+                <% } else { %>
+                    <p style="color: #155724;">✅ Informações do Local</p>
+                <% } %>
+                
+                <% if (missingData.services) { %>
+                    <p style="color: #721c24;">❌ <a href="/user/services" style="color: #721c24; text-decoration: underline;">Serviços Oferecidos</a></p>
+                <% } else { %>
+                    <p style="color: #155724;">✅ Serviços Oferecidos</p>
+                <% } %>
+                
+                <% if (missingData.schedule) { %>
+                    <p style="color: #721c24;">❌ <a href="/user/schedule" style="color: #721c24; text-decoration: underline;">Horário de Funcionamento</a></p>
+                <% } else { %>
+                    <p style="color: #155724;">✅ Horário de Funcionamento</p>
+                <% } %>
+            </div>
+        </div>
+    <% } %>
+    
+    <div class="chatbot-container">
+        <!-- Link Section -->
+        <div class="info-section">
+            <h2>Link do Chatbot</h2>
+            <div class="link-section">
+                <% if (hasRequiredData) { %>
+                    <p>Compartilhe este link com seus clientes para que eles possam fazer agendamentos:</p>
+                    <div class="chatbot-link" id="chatbot-url">
+                        <%= chatbotUrl %>
+                    </div>
+                    <a href="<%= chatbotUrl %>" class="open-chatbot-btn" target="_blank">
+                        Abrir Chatbot
+                    </a>
+                <% } else { %>
+                    <p style="color: #6c757d;">Complete a configuração acima para ativar o chatbot.</p>
+                    <div class="chatbot-link" style="background-color: #e9ecef; color: #6c757d; cursor: not-allowed;">
+                        <%= chatbotUrl %>
+                    </div>
+                    <button class="open-chatbot-btn" style="background-color: #6c757d; cursor: not-allowed;" disabled>
+                        Chatbot Indisponível
+                    </button>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- QR Code Section -->
+        <div class="info-section">
+            <h2>QR Code</h2>
+            <div class="qr-section">
+                <% if (hasRequiredData && qrCodeDataUrl) { %>
+                    <p>Seus clientes podem escanear este QR Code para acessar diretamente o chatbot:</p>
+                    <img id="qr-code" src="<%= qrCodeDataUrl %>" alt="QR Code do Chatbot" style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; background-color: white;">
+                    <button onclick="downloadQR()" class="open-chatbot-btn">
+                        Baixar QR Code
+                    </button>
+                <% } else { %>
+                    <p style="color: #6c757d;">O QR Code será gerado após completar a configuração.</p>
+                    <div style="width: 256px; height: 256px; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center; color: #6c757d; margin: 0 auto;">
+                        QR Code Indisponível
+                    </div>
+                    <button class="open-chatbot-btn" style="background-color: #6c757d; cursor: not-allowed;" disabled>
+                        Baixar QR Code
+                    </button>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="info-section">
+            <div class="instructions">
+                <h3>Como usar o chatbot:</h3>
+                <ul>
+                    <li><strong>Compartilhe o link:</strong> Envie o link diretamente para seus clientes via WhatsApp, email ou redes sociais</li>
+                    <li><strong>Use o QR Code:</strong> Imprima ou exiba o QR Code em seu estabelecimento para acesso rápido</li>
+                    <li><strong>Automatize agendamentos:</strong> O chatbot coleta todas as informações necessárias automaticamente</li>
+                    <li><strong>Gerencie na plataforma:</strong> Todos os agendamentos aparecem na sua página de "Agendamentos"</li>
+                </ul>
+                
+                <h3>Requisitos para funcionamento:</h3>
+                <ul>
+                    <li>✅ Cadastre seus serviços na página "Serviços"</li>
+                    <li>✅ Configure seu horário de funcionamento na página "Semanal"</li>
+                    <li>✅ Preencha as informações do seu estabelecimento na página "Local"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const chatbotUrl = '<%= chatbotUrl %>';
+
+    // Function to download QR code (now using server-generated image)
+    function downloadQR() {
+        // Only allow download if QR code is available
+        const qrImage = document.getElementById('qr-code');
+        if (qrImage && qrImage.src && qrImage.src.startsWith('data:image')) {
+            const link = document.createElement('a');
+            link.download = 'chatbot-qrcode.png';
+            link.href = qrImage.src;
+            link.click();
+        }
+    }
+
+    // Copy link to clipboard function
+    function copyToClipboard() {
+        navigator.clipboard.writeText(chatbotUrl).then(function() {
+            alert('Link copiado para a área de transferência!');
+        }, function(err) {
+            console.error('Erro ao copiar link: ', err);
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = chatbotUrl;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            alert('Link copiado para a área de transferência!');
+        });
+    }
+</script>
+<% if (hasRequiredData) { %>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const chatbotUrlElement = document.getElementById('chatbot-url');
+        if (chatbotUrlElement) {
+            chatbotUrlElement.addEventListener('click', copyToClipboard);
+            chatbotUrlElement.style.cursor = 'pointer';
+            chatbotUrlElement.title = 'Clique para copiar';
+        }
+    });
+</script>
+<% } %>
+
+</body>
+</html>

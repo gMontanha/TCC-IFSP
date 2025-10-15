@@ -3,6 +3,7 @@ import AWS from 'aws-sdk';
 import { authenticateToken } from '../app.js';
 import dotenv from 'dotenv';
 import { v4 as uuidv4 } from 'uuid';
+import QRCode from 'qrcode';
 
 const router = express.Router();
 
@@ -221,6 +222,85 @@ router.post('/location', authenticateToken, async (req, res) => {
     }
 });
 
+// Route for chatbot info page (internal)
+router.get('/chatbot-info', authenticateToken, async (req, res) => {
+    try {
+        const email = req.user.email;
+        
+        // Check if user has required data
+        const jobLocationParams = {
+            TableName: 'jobLocation',
+            Key: { 
+                email: email 
+            }
+        };
+
+        const servicesParams = {
+            TableName: 'userServices',
+            Key: {
+                email: email 
+            }
+        };
+
+        const scheduleParams = {
+            TableName: 'workSchedules',
+            Key: {
+                email: email 
+            }
+        };
+
+        const [locationData, servicesData, scheduleData] = await Promise.all([
+            dynamoDB.get(jobLocationParams).promise(),
+            dynamoDB.get(servicesParams).promise(),
+            dynamoDB.get(scheduleParams).promise()
+        ]);
+
+        // Generate the chatbot URL
+        const chatbotUrl = `${req.protocol}://${req.get('host')}/user/chatbot/${email}`;
+        
+        const userData = {
+            email: req.user.email,
+            name: req.user.name
+        };
+
+        // Check if all required data is available
+        const hasRequiredData = locationData.Item && servicesData.Item && scheduleData.Item;
+        
+        // Generate QR code data URL if data is available
+        let qrCodeDataUrl = null;
+        if (hasRequiredData) {
+            try {
+                qrCodeDataUrl = await QRCode.toDataURL(chatbotUrl, {
+                    width: 256,
+                    margin: 2,
+                    color: {
+                        dark: '#000000',
+                        light: '#FFFFFF'
+                    }
+                });
+            } catch (qrError) {
+                console.error('Error generating QR code:', qrError);
+            }
+        }
+        
+        res.render('userpage/chatbot-info', {
+            user: userData,
+            chatbotUrl: chatbotUrl,
+            hasRequiredData: hasRequiredData,
+            qrCodeDataUrl: qrCodeDataUrl,
+            missingData: {
+                location: !locationData.Item,
+                services: !servicesData.Item,
+                schedule: !scheduleData.Item
+            }
+        });
+    } catch (error) {
+        console.error('Error fetching chatbot info:', error);
+        res.status(500).send('Error loading chatbot information');
+    }
+});
+
+// Route for actual chatbot (external)
 router.get('/chatbot/:id', async (req, res) => {
     try {
         const email = req.params.id;

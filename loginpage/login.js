@@ -7,6 +7,9 @@ const registerButton = document.getElementById("btnRegister");
 const loginButton = document.getElementById("btnLogin");
 const spinner = document.getElementById("loadingSpinner");
 const overlay = document.getElementById("loadingOverlay");
+const rememberMeCheckbox = document.getElementById("rememberMe");
+const emailInput = document.getElementById('emailInput');
+const passwordInput = document.getElementById('passwordInput');
 
 //Transição de Login para Cadastro
 registerLink.addEventListener('click', ()=> {
@@ -29,6 +32,45 @@ function hideSpinner() {
   spinner.style.display = "none";
 }
 //------------------------------------------
+
+//Funções para salvar/carregar credenciais
+function saveCredentials(email, password) {
+  localStorage.setItem('savedEmail', email);
+  localStorage.setItem('savedPassword', password);
+  localStorage.setItem('rememberCredentials', 'true');
+}
+
+function loadSavedCredentials() {
+  const rememberCredentials = localStorage.getItem('rememberCredentials');
+  if (rememberCredentials === 'true') {
+    const savedEmail = localStorage.getItem('savedEmail');
+    const savedPassword = localStorage.getItem('savedPassword');
+    
+    if (savedEmail && savedPassword) {
+      emailInput.value = savedEmail;
+      passwordInput.value = savedPassword;
+      rememberMeCheckbox.checked = true;
+    }
+  }
+}
+
+function clearSavedCredentials() {
+  localStorage.removeItem('savedEmail');
+  localStorage.removeItem('savedPassword');
+  localStorage.removeItem('rememberCredentials');
+}
+
+//Carregar credenciais salvas ao inicializar a página
+document.addEventListener('DOMContentLoaded', () => {
+  loadSavedCredentials();
+});
+
+//Evento para limpar credenciais quando desmarcar o checkbox
+rememberMeCheckbox.addEventListener('change', () => {
+  if (!rememberMeCheckbox.checked) {
+    clearSavedCredentials();
+  }
+});
 
 //Login
 loginButton.addEventListener('click', async () => {
@@ -54,6 +96,14 @@ loginButton.addEventListener('click', async () => {
 
     if (response.ok) {
       localStorage.setItem('authToken', data.token); //Salva o token JWT
+      
+      // Salvar credenciais se a opção estiver marcada
+      if (rememberMeCheckbox.checked) {
+        saveCredentials(email, password);
+      } else {
+        clearSavedCredentials();
+      }
+      
       loadUserPage();
     } else {
       console.error('Error:', data.message);
