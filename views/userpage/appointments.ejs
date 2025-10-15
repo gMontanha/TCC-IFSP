@@ -11,7 +11,6 @@ body {
 }
 
 .w3-main {
-  margin: 20px;
   padding: 20px;
   background-color: #fff;
   border-radius: 8px;
@@ -117,16 +116,16 @@ form button:hover {
   background-color: #c82333;
 }
 </style>
-<body class="w3-light-grey w3-content" style="max-width:1600px">
+<body class="w3-white w3-content" style="max-width:1600px">
 
 <!-- Sidebar/menu -->
 <%- include('../partials/sidebar') %>
 
 <!-- !PAGE CONTENT! -->
-<div class="w3-main w3-container" style="margin-left:300px">
+<div class="w3-container" style="margin-left:300px">
     <!-- Header -->
     <%- include('../partials/header') %>
-  <h1>Seus Compromissos</h1>
+  <h2 style="padding-top: 20px">Seus Compromissos</h2>
   <ul>
     <% if (appointments.length === 0) { %>
       <li>Nenhum compromisso encontrado.</li>
